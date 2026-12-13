@@ -36,9 +36,21 @@ jobs:
         with:
           workspaces: "rust -> target"
 
-      - name: Compilar
+      - name: Instalar tauri-cli (Windows NSIS)
+        if: runner.os == 'Windows'
+        uses: taiki-e/install-action@v2
+        with:
+          tool: tauri-cli
+
+      - name: Compilar Linux
+        if: runner.os == 'Linux'
         working-directory: rust
         run: cargo build --release
+
+      - name: Compilar Windows (portable + instalador NSIS)
+        if: runner.os == 'Windows'
+        working-directory: rust
+        run: cargo tauri build --bundles nsis
 
       - name: Empaquetar
         shell: bash
@@ -46,6 +58,10 @@ jobs:
           mkdir -p out
           cp "rust/target/release/kiku-remote${{ matrix.ext }}" \
              "out/kiku-remote-${{ matrix.name }}${{ matrix.ext }}"
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            SETUP=$(ls rust/target/release/bundle/nsis/*-setup.exe | head -1)
+            cp "$SETUP" "out/kiku-remote-windows-x86_64-setup.exe"
+          fi
           ls -lh out
 
       - uses: actions/upload-artifact@v7

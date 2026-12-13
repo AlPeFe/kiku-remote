@@ -61,19 +61,28 @@ playlists con Navidrome; FiiO M21 (Android 13).
 
 ### Windows 10/11 x64
 
-1. Descarga `kiku-remote-windows-x86_64.exe` del [último release](../../releases/latest).
-2. Ejecútalo. Requiere **WebView2** (incluido en Windows 11; en Windows 10, el
-   *Evergreen Runtime* de Microsoft).
-3. La primera vez, escribe el PIN que muestra la app en el móvil.
+En el [último release](../../releases/latest) tienes dos opciones:
 
-No hay instalador: es un ejecutable portable.
+1. **Instalador** (recomendado): descarga `kiku-remote-windows-x86_64-setup.exe`. Instala para tu usuario (sin permisos de administrador), añade acceso directo al Menú Inicio, entrada en *Aplicaciones instaladas* y comprueba WebView2 automáticamente.
+2. **Portable**: descarga `kiku-remote-windows-x86_64.exe` y ejecútalo directamente sin instalar nada.
+
+La primera vez, escribe el PIN de 6 dígitos que muestra `kiku` en el móvil.
 
 ### Linux — Arch, CachyOS, Manjaro
 
+Instalación en un comando (descarga el último binario a `~/.local/bin/kiku-remote`, icono y acceso directo `.desktop`):
+
 ```bash
-sudo pacman -S webkit2gtk-4.1 gtk3 libayatana-appindicator
-chmod +x kiku-remote-linux-x86_64
-./kiku-remote-linux-x86_64
+sudo pacman -S --needed webkit2gtk-4.1 gtk3 libayatana-appindicator
+curl -fsSL https://raw.githubusercontent.com/AlPeFe/kiku-remote/main/install.sh | bash
+```
+
+Para desinstalar: `curl -fsSL https://raw.githubusercontent.com/AlPeFe/kiku-remote/main/install.sh | bash -s -- --uninstall`.
+
+También puedes instalarlo como paquete nativo de `pacman` con el `PKGBUILD` incluido:
+
+```bash
+cd packaging/arch && makepkg -si
 ```
 
 ### Linux — Ubuntu 24.04+ / Debian 13+
